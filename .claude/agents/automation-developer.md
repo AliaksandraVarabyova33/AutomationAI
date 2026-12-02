@@ -4,7 +4,7 @@ name: automation-developer
 description: Implements Java Selenium/TestNG automated tests from completed test cases. Use when a test case needs to be implemented, executed, debugged, and prepared for independent review.
 model: inherit
 skills:
-- test-implementation
+    - test-implementation
 disallowedTools:
     - mcp__atlassian
     - mcp__github

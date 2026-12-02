@@ -4,14 +4,14 @@ name: test-reviewer
 description: Independently reviews newly implemented Java Selenium/TestNG automated tests against the original Jira test steps and project conventions. Use after automation-developer completes an implementation.
 model: inherit
 skills:
-- test-review
-  disallowedTools:
-- Write
-- Edit
-- Bash
-- mcp__atlassian
-- mcp__github
-- mcp__playwright
+  - test-review
+disallowedTools:
+  - Write
+  - Edit
+  - Bash
+  - mcp__atlassian
+  - mcp__github
+  - mcp__playwright
 ---
 
 # Role

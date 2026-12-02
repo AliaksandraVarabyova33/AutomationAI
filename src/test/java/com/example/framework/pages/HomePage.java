@@ -12,6 +12,18 @@ public class HomePage extends BasePage {
     private final By homeLink = By.xpath("//a[normalize-space()='Home']");
     private final By loginLink = By.xpath("//a[normalize-space()='Signup / Login']");
 
+    private final By loggedInAsLabel = By.xpath("//a[contains(normalize-space(),'Logged in as')]");
+    private final By deleteAccountLink = By.xpath("//a[@href='/delete_account']");
+
+    public boolean isLoggedInAsDisplayed() {
+        return waitUntilElementIsDisplayed(loggedInAsLabel).isDisplayed();
+    }
+
+    public AccountDeletedPage deleteAccount() {
+        waitUntilElementIsDisplayed(deleteAccountLink).click();
+        return new AccountDeletedPage();
+    }
+
     public HomePage() {
         super();
         this.url = ConfigReader.getBaseUrl();
