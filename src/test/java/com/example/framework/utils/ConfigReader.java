@@ -1,4 +1,5 @@
 package com.example.framework.utils;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
@@ -45,5 +46,61 @@ public class ConfigReader {
 
     public static String getBaseUrl() {
         return getRequiredProperty("base.url");
+    }
+
+    public static String getSignUpName() {
+        return getRequiredProperty("signup.name");
+    }
+
+    public static String getSignUpEmail() {
+        return getRequiredProperty("signup.email");
+    }
+
+    public static String getTitle() {
+        return getRequiredProperty("title");
+    }
+
+    public static String getPassword() {
+        return getRequiredProperty("password");
+    }
+
+    public static String getDay() {
+        return getRequiredProperty("dob");
+    }
+
+    public static String getMonth() {
+        return getRequiredProperty("mob");
+    }
+
+    public static String getYear() {
+        return getRequiredProperty("yob");
+    }
+
+    public static String getLastName() {
+        return getRequiredProperty("last.name");
+    }
+
+    public static String getAddress() {
+        return getRequiredProperty("address");
+    }
+
+    public static String getCountry() {
+        return getRequiredProperty("country");
+    }
+
+    public static String getState() {
+        return getRequiredProperty("state");
+    }
+
+    public static String getCity() {
+        return getRequiredProperty("city");
+    }
+
+    public static String getZipCode() {
+        return getRequiredProperty("zipcode");
+    }
+
+    public static String getMobileNumber() {
+        return getRequiredProperty("mobile.number");
     }
 }
