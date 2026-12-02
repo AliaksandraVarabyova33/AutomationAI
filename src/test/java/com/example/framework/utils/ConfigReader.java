@@ -3,9 +3,11 @@ package com.example.framework.utils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
+import java.util.UUID;
 
 public class ConfigReader {
     private static final Properties PROPERTIES = new Properties();
+    private static final String SIGN_UP_EMAIL;
 
     static {
         try (InputStream input = ConfigReader.class
@@ -23,6 +25,8 @@ public class ConfigReader {
         } catch (IOException e) {
             throw new ExceptionInInitializerError(e);
         }
+
+        SIGN_UP_EMAIL = resolveSignUpEmail();
     }
 
     private ConfigReader() {
@@ -53,7 +57,17 @@ public class ConfigReader {
     }
 
     public static String getSignUpEmail() {
-        return getRequiredProperty("signup.email");
+        return SIGN_UP_EMAIL;
+    }
+
+    private static String resolveSignUpEmail() {
+        String configured = PROPERTIES.getProperty("signup.email");
+
+        if (configured != null && !configured.isBlank()) {
+            return configured.trim();
+        }
+
+        return "user_" + UUID.randomUUID().toString().replace("-", "") + "@test.com";
     }
 
     public static String getTitle() {
