@@ -1,4 +1,3 @@
-
 ---
 name: test-reviewer
 description: Independently reviews newly implemented Java Selenium/TestNG automated tests against the original Jira test steps and project conventions. Use after automation-developer completes an implementation.
