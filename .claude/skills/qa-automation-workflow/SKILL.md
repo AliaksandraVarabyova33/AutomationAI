@@ -171,3 +171,23 @@ Provide a concise summary containing:
 - Review verdict.
 - Remaining issues.
 - GitHub publication status, if applicable.
+
+Remind the user that the task is closed by writing `End task: <task-id>` after they merge the Pull Request manually (see section 10).
+
+## 10. Close the task
+
+This stage starts only when the user writes `End task: <task-id>` (for example `End task: SCRUM-2`). The user merges the Pull Request manually before that. Never merge it yourself.
+
+1. Identify the Jira issue key (the task id) and the Pull Request created in section 8. Take the PR number and URL from the current conversation. If they are not there, find the PR by its branch name through the GitHub tools and ask the user if it is ambiguous.
+2. Check the PR state. If it can be read and the PR is not merged, tell the user and ask before continuing. Do not close the Jira issue for an unmerged PR without the user's decision. If the state cannot be read, say so and continue only on the user's word that the PR is merged.
+3. Generate the usage report with the `task-report` skill: `node .claude/scripts/task-report.js <task-id>`.
+   - The start is the user's `Start task: <task-id>` message. If there is none, use the message that started the workflow (for example "Implement SCRUM-2") with `--start-at <timestamp>`, because the same text may appear in several sessions.
+   - If the script cannot find the start marker or fails, report the exact error and ask the user. Do not estimate the numbers.
+4. Add one comment to the Jira issue, in English only, using `addOrEditJiraIssueComment`. It contains:
+   - A line with the Pull Request: its number and URL, and that it was merged by the user.
+   - The report: total wall-clock time, active time, total tokens with the cache read/write/output/input split, the models used, and the per-agent table (agent, active time, tokens, most frequent model), as produced by the script.
+   - Keep the script's wording. Do not add numbers that are not in its output. Do not paste credentials, tokens or file contents from the logs.
+5. Only after the comment was posted successfully, close the issue. Read the available transitions with `getTransitionsForJiraIssue` (find it with `discover` if it is not loaded) and apply the one that leads to the Done status through `transitionJiraIssue`. If there is no such transition, or it needs fields you do not have, report that and ask the user. Do not guess a transition id.
+6. Report each outcome separately and exactly: report generated, comment posted (with its link if returned), PR number added, issue transitioned (with the new status). If any step fails, say which one and do not claim the rest succeeded. Do not repeat a step that already succeeded when retrying, so no duplicate comments.
+
+Note for the report: tokens spent after the `End task` message, including producing the report itself, are not counted.
