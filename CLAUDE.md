@@ -35,23 +35,18 @@ Package root: `com.example.framework`
 - `src/test/java/com/example/framework/sandbox/` (`Main`, `TestCase`, `TestResult`) is scratch code for Java practice, not part of the test framework. `Main` imports a Gson internal class (`ISO8601Utils`) that is only available transitively through Selenium.
 
 ## Additional rules
-Prefer stable locator attributes and use XPath when appropriate.
-Use explicit waits. Avoid Thread.sleep().
-Keep assertions in test classes. Page Objects should expose UI state and verification results rather than store mutable verification flags.
-Inspect and reuse existing framework components before creating new ones.
-Avoid unnecessary dependencies, duplicate code, and unrelated refactoring.
-Never claim that tests passed unless they were actually executed.
+- Locators: prefer stable attributes (id, name, data-*) and use XPath relative to a stable anchor when appropriate. Avoid generated classes, absolute XPath and DOM indexes.
+- Use explicit waits. Avoid Thread.sleep().
+- Keep assertions in test classes. Page Objects expose UI state and verification results rather than store mutable verification flags.
+- Inspect and reuse existing framework components before creating new ones.
+- Avoid unnecessary dependencies, duplicate code, and unrelated refactoring.
+- Never claim that tests passed unless they were actually executed.
+
+## Atlassian
+
+Jira `cloudId`: `dc518d59-cace-4240-9396-072a4f1c83b9` (https://aliaksandra-varabyova.atlassian.net). Pass it directly; do not call `getAccessibleAtlassianResources`.
 
 ## QA Automation Workflow
 
-When the user requests implementation of a Jira test case
-(e.g. "Implement QA-123"), use the `qa-automation-workflow` skill.
-
-The Main Agent is responsible for:
-- Retrieving test steps from Jira.
-- Coordinating automation-developer and test-reviewer.
-- Managing the review and human approval stages.
-- Performing GitHub operations only after explicit user approval.
-
-Do not implement automated tests directly when the workflow
-can be delegated to automation-developer.
+- "Implement <JIRA-KEY>" -> use the `qa-automation-workflow` skill. Delegate implementation to `automation-developer` and review to `test-reviewer`; do not write tests directly.
+- "End task: <id>" -> use the `close-task` skill.
