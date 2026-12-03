@@ -9,9 +9,9 @@ Selenium + TestNG UI test automation framework (Java 21, Maven) targeting https:
 ## Commands
 
 ```bash
-mvn test                                   # run all tests
-mvn test -Dtest=SignUpTest                 # run one test class
-mvn test -Dtest=SignUpTest#registerNewUser # run one test method
+mvn test
+mvn test -Dtest=LoginTest
+mvn test -Dtest=SignUpTest#registerNewUser
 ```
 
 Tests launch a real local browser (browser binaries are resolved by Selenium 4 / WebDriverManager). There is no lint or separate build step.
