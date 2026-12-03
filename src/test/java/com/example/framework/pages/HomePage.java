@@ -12,6 +12,7 @@ public class HomePage extends BasePage {
     private final By homeLink = By.xpath("//a[normalize-space()='Home']");
     private final By loginLink = By.xpath("//a[normalize-space()='Signup / Login']");
 
+    private final By productsLink = By.xpath("//a[@href='/products']");
     private final By loggedInAsLabel = By.xpath("//a[contains(normalize-space(),'Logged in as')]");
     private final By logoutLink = By.xpath("//a[@href='/logout']");
 
@@ -37,6 +38,11 @@ public class HomePage extends BasePage {
     public LoginPage navigateToLoginPage(){
         click(loginLink);
         return new LoginPage();
+    }
+
+    public ProductsPage navigateToProductsPage(){
+        click(productsLink);
+        return new ProductsPage();
     }
 
     public boolean isHomePageSliderDisplayed(){
