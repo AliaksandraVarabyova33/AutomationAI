@@ -74,8 +74,8 @@ public class ConfigReader {
         return getRequiredProperty("title");
     }
 
-    public static String getEmail() {
-        return getRequiredProperty("email");
+    public static String getLoginEmail() {
+        return getRequiredProperty("login.email");
     }
 
     public static String getPassword() {

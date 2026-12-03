@@ -84,12 +84,12 @@ public class AccountInformationPage extends BasePage {
     }
 
     public AccountInformationPage checkNewsletterCheckbox(){
-        driver.findElement(newstellerCheckbox).click();
+        click(newstellerCheckbox);
         return this;
     }
 
     public AccountInformationPage checkOffersCheckbox(){
-        driver.findElement(offersCheckbox).click();
+        click(offersCheckbox);
         return this;
     }
 
@@ -156,7 +156,7 @@ public class AccountInformationPage extends BasePage {
     }
 
     public AccountInformationPage createAccount(){
-        driver.findElement(createAccountButton).click();
+        click(createAccountButton);
         return this;
     }
 

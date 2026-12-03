@@ -20,7 +20,7 @@ public class LoginPage extends BasePage {
     }
 
     public LoginPage fillInLoginEmail() {
-        waitUntilElementIsDisplayed(loginEmailInput).sendKeys(ConfigReader.getEmail());
+        waitUntilElementIsDisplayed(loginEmailInput).sendKeys(ConfigReader.getLoginEmail());
         return this;
     }
 
@@ -30,7 +30,7 @@ public class LoginPage extends BasePage {
     }
 
     public HomePage clickLoginButton() {
-        driver.findElement(loginButton).click();
+        click(loginButton);
         return new HomePage();
     }
 
@@ -51,7 +51,7 @@ public class LoginPage extends BasePage {
     }
 
     public AccountInformationPage clickSignUpButton() {
-        driver.findElement(signUpButton).click();
+        click(signUpButton);
         return new AccountInformationPage();
     }
 

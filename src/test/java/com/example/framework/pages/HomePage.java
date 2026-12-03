@@ -13,15 +13,15 @@ public class HomePage extends BasePage {
     private final By loginLink = By.xpath("//a[normalize-space()='Signup / Login']");
 
     private final By loggedInAsLabel = By.xpath("//a[contains(normalize-space(),'Logged in as')]");
-    private final By deleteAccountLink = By.xpath("//a[@href='/delete_account']");
+    private final By logoutLink = By.xpath("//a[@href='/logout']");
 
     public boolean isLoggedInAsDisplayed() {
         return waitUntilElementIsDisplayed(loggedInAsLabel).isDisplayed();
     }
 
-    public AccountDeletedPage deleteAccount() {
-        waitUntilElementIsDisplayed(deleteAccountLink).click();
-        return new AccountDeletedPage();
+    public LoginPage logout() {
+        click(logoutLink);
+        return new LoginPage();
     }
 
     public HomePage() {
@@ -35,7 +35,7 @@ public class HomePage extends BasePage {
     }
 
     public LoginPage navigateToLoginPage(){
-        driver.findElement(loginLink).click();
+        click(loginLink);
         return new LoginPage();
     }
 
