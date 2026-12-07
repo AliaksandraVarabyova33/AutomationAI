@@ -1,4 +1,4 @@
-package com.example.framework.factory;
+package com.example.framework.web.factory;
 
 import org.openqa.selenium.WebDriver;
 

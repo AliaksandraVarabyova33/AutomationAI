@@ -1,8 +1,8 @@
-package com.example.framework.base;
+package com.example.framework.web.base;
 
-import com.example.framework.factory.DriverFactory;
-import com.example.framework.factory.DriverManager;
-import com.example.framework.utils.ConfigReader;
+import com.example.framework.web.factory.DriverFactory;
+import com.example.framework.web.factory.DriverManager;
+import com.example.framework.web.utils.ConfigReader;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 

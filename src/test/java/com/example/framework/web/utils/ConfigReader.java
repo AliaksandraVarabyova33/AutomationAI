@@ -1,4 +1,4 @@
-package com.example.framework.utils;
+package com.example.framework.web.utils;
 
 import java.io.IOException;
 import java.io.InputStream;

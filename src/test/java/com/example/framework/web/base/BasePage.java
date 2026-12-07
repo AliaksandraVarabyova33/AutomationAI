@@ -1,6 +1,6 @@
-package com.example.framework.base;
+package com.example.framework.web.base;
 
-import com.example.framework.factory.DriverManager;
+import com.example.framework.web.factory.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;

@@ -1,6 +1,6 @@
-package com.example.framework.pages;
+package com.example.framework.web.pages;
 
-import com.example.framework.base.BasePage;
+import com.example.framework.web.base.BasePage;
 import org.openqa.selenium.By;
 
 public class ProductsPage extends BasePage {

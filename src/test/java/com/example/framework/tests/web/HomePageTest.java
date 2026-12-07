@@ -1,7 +1,7 @@
-package com.example.framework.tests;
+package com.example.framework.tests.web;
 
-import com.example.framework.base.BaseTest;
-import com.example.framework.pages.HomePage;
+import com.example.framework.web.base.BaseTest;
+import com.example.framework.web.pages.HomePage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
