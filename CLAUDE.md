@@ -24,7 +24,7 @@ MVN="/c/Program Files/JetBrains/IntelliJ IDEA 2026.2.4/plugins/maven-plugin/lib/
 
 If the path no longer exists (IDE updated), find it with `find "/c/Program Files/JetBrains" -name mvn.cmd`. `JAVA_HOME` is already set. Pass `-Dheadless=true` (read by `DriverFactory`) to run the browser without a window; without it a normal window opens. CI always uses `-Dheadless=true`. `-Dbrowser=chrome|firefox|edge` overrides `browser` from `config.properties` (`ConfigReader.getBrowser()`).
 
-**CI (`.github/workflows/tests.yml`):** on PR/push to `main` it runs only the test classes added or modified in the change (none changed -> the run is skipped). Manual run (Actions -> Tests -> Run workflow) has the inputs `suite` (all/web/api) and `browser`.
+**CI (`.github/workflows/tests.yml`):** on PR/push to `main` it runs only the test classes added or modified in the change. A `paths` filter on the triggers means the workflow does not start at all when no `*Test.java` changed (so a required status check on `main` would stay pending for such PRs); the `Select tests` step is only a safety net, e.g. for deleted tests. Manual run (Actions -> Tests -> Run workflow) has the inputs `suite` (all/web/api) and `browser`.
 
 UI tests launch a real local browser (browser binaries are resolved by Selenium 4 / WebDriverManager); API tests do not. Both `tests.web.ProductsTest` and `tests.api.ProductsTest` exist, so use the fully qualified name with `-Dtest` when selecting `ProductsTest`. There is no lint or separate build step.
 

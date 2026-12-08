@@ -6,10 +6,13 @@ run-name: >-
   || 'changed tests' }})
 
 on:
+  # The workflow does not start at all unless a test class changed
   pull_request:
     branches: [main]
+    paths: ['src/test/java/com/example/framework/tests/**/*Test.java']
   push:
     branches: [main]
+    paths: ['src/test/java/com/example/framework/tests/**/*Test.java']
   workflow_dispatch:
     inputs:
       suite:
