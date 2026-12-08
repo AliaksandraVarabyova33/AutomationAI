@@ -24,7 +24,7 @@ MVN="/c/Program Files/JetBrains/IntelliJ IDEA 2026.2.4/plugins/maven-plugin/lib/
 
 If the path no longer exists (IDE updated), find it with `find "/c/Program Files/JetBrains" -name mvn.cmd`. `JAVA_HOME` is already set. Pass `-Dheadless=true` (read by `DriverFactory`) to run the browser without a window; without it a normal window opens. CI always uses `-Dheadless=true`. `-Dbrowser=chrome|firefox|edge` overrides `browser` from `config.properties` (`ConfigReader.getBrowser()`).
 
-**CI (`.github/workflows/tests.yml`):** on PR/push to `main` it runs only the test classes added or modified in the change (none changed -> the run is skipped). Manual run (Actions -> Tests -> Run workflow) has the inputs `suite` (all/web/api) and `browser`.
+**CI (`.github/workflows/tests.yml`):** on PR/push to `main` it runs only the test classes added or modified in the change. A `paths` filter on the triggers means the workflow does not start at all when no `*Test.java` changed (so a required status check on `main` would stay pending for such PRs); the `Select tests` step is only a safety net, e.g. for deleted tests. Manual run (Actions -> Tests -> Run workflow) has the inputs `suite` (all/web/api) and `browser`.
 
 UI tests launch a real local browser (browser binaries are resolved by Selenium 4 / WebDriverManager); API tests do not. Both `tests.web.ProductsTest` and `tests.api.ProductsTest` exist, so use the fully qualified name with `-Dtest` when selecting `ProductsTest`. There is no lint or separate build step.
 
@@ -61,6 +61,14 @@ automationexercise.com is intermittently overloaded: UI shows a page with "This 
 - **Why `META-INF/services/org.testng.ITestNGListener`:** it is a Java ServiceLoader file (one listener class name per line) that makes TestNG load `RetryTransformer` automatically. An annotation transformer must be registered before TestNG reads the `@Test` annotations, so `@Listeners` on a class is too late. A `testng.xml` would also work, but then it must be wired via surefire `suiteXmlFiles`, and `-Dtest=...` bypasses that suite file, so the retry would silently stop working for single-test runs.
 - **API:** services wrap each call in `sendWithRetry(() -> given()...)` from `ApiClient` (up to 3 retries on 502/503/504, growing delay). Every new service method must use it. A REST Assured `Filter` cannot do this, because `ctx.next()` cannot be called twice.
 - Retries are logged to stdout as `RETRY (site overloaded)` / `API RETRY`.
+
+## Allure reporting
+
+- `allure-testng` (test scope) writes results to `target/allure-results` (set via `allure.results.directory` in the surefire `systemPropertyVariables`; no `allure.properties`). Surefire's `argLine` attaches the AspectJ weaver (`-javaagent`), which is required for `@Step` to work. Do not remove it.
+- Public methods of page objects carry `@Step("...")`; add it to new page-object methods. Keep assertions out of steps.
+- `listeners/AllureFailureListener` (registered in `META-INF/services/org.testng.ITestNGListener` next to `RetryTransformer`) attaches the URL, page source and a screenshot to a failed UI test. API tests have no driver and are skipped.
+- Allure Java 3.x API: attachments use `Allure.attachment(...)` (not `addAttachment`).
+- View a report: `npx allure serve target/allure-results` (needs Node; `npx allure generate target/allure-results --output <dir>` was verified, `serve` was not). In CI the results are the `allure-results` artifact (Actions -> run -> Artifacts): unzip it and run the same command on that folder.
 
 ## Configuration and test data
 
