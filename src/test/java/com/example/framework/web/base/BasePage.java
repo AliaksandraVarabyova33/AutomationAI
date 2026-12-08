@@ -8,6 +8,7 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -48,6 +49,23 @@ public abstract class BasePage {
             ((JavascriptExecutor) driver).executeScript(
                     "arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
             wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
+        }
+    }
+
+    /**
+     * Selects a dropdown option by value. If an ad intercepts the click, the popup is closed,
+     * the dropdown is scrolled to the viewport centre and the selection is retried once.
+     */
+    protected void selectByValue(By locator, String value) {
+        WebDriverWait wait = new WebDriverWait(driver, WAIT_TIMEOUT);
+        try {
+            new Select(wait.until(ExpectedConditions.elementToBeClickable(locator))).selectByValue(value);
+        } catch (ElementClickInterceptedException e) {
+            dismissAdIfPresent();
+            WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
+            new Select(element).selectByValue(value);
         }
     }
 

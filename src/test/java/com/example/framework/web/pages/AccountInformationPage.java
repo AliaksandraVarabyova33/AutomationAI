@@ -4,7 +4,6 @@ import com.example.framework.web.base.BasePage;
 import com.example.framework.web.utils.ConfigReader;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.Select;
 
 public class AccountInformationPage extends BasePage {
 
@@ -75,22 +74,19 @@ public class AccountInformationPage extends BasePage {
 
     @Step("Select day")
     public AccountInformationPage selectDay() {
-        Select days = new Select(driver.findElement(daysList));
-        days.selectByValue(ConfigReader.getDay());
+        selectByValue(daysList, ConfigReader.getDay());
         return this;
     }
 
     @Step("Select month")
     public AccountInformationPage selectMonth() {
-        Select months = new Select(driver.findElement(monthsList));
-        months.selectByValue(ConfigReader.getMonth());
+        selectByValue(monthsList, ConfigReader.getMonth());
         return this;
     }
 
     @Step("Select year")
     public AccountInformationPage selectYear() {
-        Select years = new Select(driver.findElement(yearsList));
-        years.selectByValue(ConfigReader.getYear());
+        selectByValue(yearsList, ConfigReader.getYear());
         return this;
     }
 
@@ -137,8 +133,7 @@ public class AccountInformationPage extends BasePage {
 
     @Step("Select country")
     public AccountInformationPage selectCountry() {
-        Select countries = new Select(driver.findElement(countryList));
-        countries.selectByValue(ConfigReader.getCountry());
+        selectByValue(countryList, ConfigReader.getCountry());
         return this;
     }
 
