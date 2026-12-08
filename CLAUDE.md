@@ -22,7 +22,9 @@ MVN="/c/Program Files/JetBrains/IntelliJ IDEA 2026.2.4/plugins/maven-plugin/lib/
 "$MVN" test -Dtest=LoginTest -Dheadless=true
 ```
 
-If the path no longer exists (IDE updated), find it with `find "/c/Program Files/JetBrains" -name mvn.cmd`. `JAVA_HOME` is already set. Pass `-Dheadless=true` (read by `DriverFactory`) to run the browser without a window; without it a normal window opens. CI always uses `-Dheadless=true`.
+If the path no longer exists (IDE updated), find it with `find "/c/Program Files/JetBrains" -name mvn.cmd`. `JAVA_HOME` is already set. Pass `-Dheadless=true` (read by `DriverFactory`) to run the browser without a window; without it a normal window opens. CI always uses `-Dheadless=true`. `-Dbrowser=chrome|firefox|edge` overrides `browser` from `config.properties` (`ConfigReader.getBrowser()`).
+
+**CI (`.github/workflows/tests.yml`):** on PR/push to `main` it runs only the test classes added or modified in the change (none changed -> the run is skipped). Manual run (Actions -> Tests -> Run workflow) has the inputs `suite` (all/web/api) and `browser`.
 
 UI tests launch a real local browser (browser binaries are resolved by Selenium 4 / WebDriverManager); API tests do not. Both `tests.web.ProductsTest` and `tests.api.ProductsTest` exist, so use the fully qualified name with `-Dtest` when selecting `ProductsTest`. There is no lint or separate build step.
 

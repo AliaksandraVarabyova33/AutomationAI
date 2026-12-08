@@ -1,11 +1,27 @@
 name: Tests
 
+run-name: >-
+  Tests (${{ github.event_name == 'workflow_dispatch'
+  && format('{0} / {1}', inputs.suite, inputs.browser)
+  || 'changed tests' }})
+
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      suite:
+        description: Which tests to run
+        type: choice
+        options: [all, web, api]
+        default: all
+      browser:
+        description: Browser for web tests (ignored for api)
+        type: choice
+        options: [chrome, firefox, edge]
+        default: chrome
 
 permissions:
   contents: read
@@ -18,9 +34,17 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      SUITE: ${{ inputs.suite }}
+      BROWSER: ${{ inputs.browser || 'chrome' }}
+      EVENT: ${{ github.event_name }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -29,11 +53,46 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Run tests (UI headless + API)
-        run: mvn --batch-mode test -Dheadless=true
+      - name: Select tests
+        id: select
+        run: |
+          TEST_ROOT='com.example.framework.tests'
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            case "$SUITE" in
+              web) TESTS="$TEST_ROOT.web.*Test" ;;
+              api) TESTS="$TEST_ROOT.api.*Test" ;;
+              *)   TESTS="" ;;
+            esac
+          else
+            # PR / push: only test classes added or modified in this change
+            if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+              BASE_SHA="$HEAD_SHA~1"
+            fi
+            TESTS=$(git diff --name-only --diff-filter=ACMR "$BASE_SHA" "$HEAD_SHA" \
+              | grep -E '^src/test/java/com/example/framework/tests/.+Test\.java$' \
+              | sed -e 's#^src/test/java/##' -e 's#\.java$##' -e 's#/#.#g' \
+              | paste -sd, - || true)
+            if [ -z "$TESTS" ]; then
+              echo "No added or modified test classes - nothing to run."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          echo "Tests filter: '${TESTS:-<all>}'"
+          echo "tests=$TESTS" >> "$GITHUB_OUTPUT"
+
+      - name: Run tests
+        if: steps.select.outputs.skip != 'true'
+        env:
+          TESTS: ${{ steps.select.outputs.tests }}
+        run: |
+          ARGS="-Dheadless=true -Dbrowser=$BROWSER"
+          if [ -n "$TESTS" ]; then
+            ARGS="$ARGS -Dtest=$TESTS"
+          fi
+          mvn --batch-mode test $ARGS
 
       - name: Upload surefire reports
-        if: always()
+        if: always() && steps.select.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: surefire-reports

@@ -45,6 +45,12 @@ public class ConfigReader {
     }
 
     public static String getBrowser() {
+        String override = System.getProperty("browser");
+
+        if (override != null && !override.isBlank()) {
+            return override.trim().toLowerCase();
+        }
+
         return getRequiredProperty("browser").toLowerCase();
     }
 
