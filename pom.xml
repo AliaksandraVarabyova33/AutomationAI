@@ -17,6 +17,9 @@
         <webdrivermanager.version>6.3.3</webdrivermanager.version>
         <rest-assured.version>6.3.0</rest-assured.version>
         <rest-assured.schema-validator.version>7.0.0</rest-assured.schema-validator.version>
+        <allure.version>3.2.0</allure.version>
+        <aspectj.version>1.9.27</aspectj.version>
+        <surefire.version>3.5.4</surefire.version>
     </properties>
 
     <dependencies>
@@ -52,6 +55,37 @@
             <scope>test</scope>
         </dependency>
 
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+            <version>${allure.version}</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+                <configuration>
+                    <!-- AspectJ weaver makes Allure @Step annotations work -->
+                    <argLine>-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
+                    <systemPropertyVariables>
+                        <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+                    </systemPropertyVariables>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.aspectj</groupId>
+                        <artifactId>aspectjweaver</artifactId>
+                        <version>${aspectj.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>

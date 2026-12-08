@@ -62,6 +62,14 @@ automationexercise.com is intermittently overloaded: UI shows a page with "This 
 - **API:** services wrap each call in `sendWithRetry(() -> given()...)` from `ApiClient` (up to 3 retries on 502/503/504, growing delay). Every new service method must use it. A REST Assured `Filter` cannot do this, because `ctx.next()` cannot be called twice.
 - Retries are logged to stdout as `RETRY (site overloaded)` / `API RETRY`.
 
+## Allure reporting
+
+- `allure-testng` (test scope) writes results to `target/allure-results` (set via `allure.results.directory` in the surefire `systemPropertyVariables`; no `allure.properties`). Surefire's `argLine` attaches the AspectJ weaver (`-javaagent`), which is required for `@Step` to work. Do not remove it.
+- Public methods of page objects carry `@Step("...")`; add it to new page-object methods. Keep assertions out of steps.
+- `listeners/AllureFailureListener` (registered in `META-INF/services/org.testng.ITestNGListener` next to `RetryTransformer`) attaches the URL, page source and a screenshot to a failed UI test. API tests have no driver and are skipped.
+- Allure Java 3.x API: attachments use `Allure.attachment(...)` (not `addAttachment`).
+- View a report: `npx allure serve target/allure-results` (needs Node; `npx allure generate target/allure-results --output <dir>` was verified, `serve` was not). In CI the results are the `allure-results` artifact (Actions -> run -> Artifacts): unzip it and run the same command on that folder.
+
 ## Configuration and test data
 
 `config.properties` holds both the environment settings (`browser`, `base.url`) and all sign-up test data (name, email, address, etc.). Page objects pull form values from `ConfigReader` rather than taking parameters. The sign-up flow registers a real account on the live site, so `ConfigReader.getSignUpEmail()` returns `signup.email` unchanged if it is set. If the key is absent or blank, a random `user_<uuid>@test.com` is generated once per JVM (stable within a run). Remove `signup.email` from the config to get a repeatable test; a fixed email can only register once on the live site.

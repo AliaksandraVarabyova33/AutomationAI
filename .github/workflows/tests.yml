@@ -102,3 +102,12 @@ jobs:
           path: target/surefire-reports/
           retention-days: 14
           if-no-files-found: warn
+
+      - name: Upload Allure results
+        if: always() && steps.select.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: target/allure-results/
+          retention-days: 14
+          if-no-files-found: warn
