@@ -15,6 +15,15 @@ mvn test -Dtest=SignUpTest#registerNewUser
 mvn test -Dtest='com.example.framework.tests.api.*Test'   # API tests only (no browser)
 ```
 
+**Running Maven from the Claude shell:** `mvn` is not on PATH in this environment (and there is no Maven wrapper). Use the Maven bundled with IntelliJ instead:
+
+```bash
+MVN="/c/Program Files/JetBrains/IntelliJ IDEA 2026.2.4/plugins/maven-plugin/lib/maven3/bin/mvn.cmd"
+"$MVN" test -Dtest=LoginTest -Dheadless=true
+```
+
+If the path no longer exists (IDE updated), find it with `find "/c/Program Files/JetBrains" -name mvn.cmd`. `JAVA_HOME` is already set. Pass `-Dheadless=true` (read by `DriverFactory`) to run the browser without a window; without it a normal window opens. CI always uses `-Dheadless=true`.
+
 UI tests launch a real local browser (browser binaries are resolved by Selenium 4 / WebDriverManager); API tests do not. Both `tests.web.ProductsTest` and `tests.api.ProductsTest` exist, so use the fully qualified name with `-Dtest` when selecting `ProductsTest`. There is no lint or separate build step.
 
 ## Architecture
