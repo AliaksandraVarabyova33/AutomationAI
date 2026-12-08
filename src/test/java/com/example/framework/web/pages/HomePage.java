@@ -3,6 +3,7 @@ package com.example.framework.web.pages;
 import com.example.framework.web.base.BasePage;
 import com.example.framework.web.utils.ConfigReader;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.Color;
 
 
 public class HomePage extends BasePage {
@@ -50,7 +51,9 @@ public class HomePage extends BasePage {
     }
 
     public boolean isHomeLinkActive(){
-        return waitUntilElementIsDisplayed(homeLink).getCssValue("color").equals("rgba(255, 165, 0, 1)");
+        // Chrome returns rgba(...), Firefox returns rgb(...): compare as colors, not as strings
+        Color actual = Color.fromString(waitUntilElementIsDisplayed(homeLink).getCssValue("color"));
+        return actual.equals(Color.fromString("rgba(255, 165, 0, 1)"));
     }
 
 }
